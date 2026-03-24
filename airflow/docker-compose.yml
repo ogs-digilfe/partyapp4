@@ -1,0 +1,62 @@
+services:
+  webserver:
+    build: .
+    container_name: airflow-webserver
+    user: "${AIRFLOW_UID:-50000}:0"
+    command: airflow webserver
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: "mysql+pymysql://airflow:${MYSQL_USER_PASSWORD}@airflow-db:3306/airflowdb?charset=utf8mb4"
+      PYTHONPATH: /opt/airflow/src
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ${SRC}:/opt/airflow/src
+      - ./logs:/opt/airflow/logs
+    networks:
+      - airflow_nw
+    restart: unless-stopped
+    depends_on:
+      - scheduler
+
+  scheduler:
+    build: .
+    container_name: airflow-scheduler
+    user: "${AIRFLOW_UID:-50000}:0"
+    command: airflow scheduler
+    env_file:
+      - .env
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: "mysql+pymysql://airflow:${MYSQL_USER_PASSWORD}@airflow-db:3306/airflowdb?charset=utf8mb4"
+      PYTHONPATH: /opt/airflow/src
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ${SRC}:/opt/airflow/src
+      - ./logs:/opt/airflow/logs
+    networks:
+      - airflow_nw
+    restart: unless-stopped
+
+  triggerer:
+    build: .
+    container_name: airflow-triggerer
+    user: "${AIRFLOW_UID:-50000}:0"
+    command: airflow triggerer
+    env_file:
+      - .env
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: "mysql+pymysql://airflow:${MYSQL_USER_PASSWORD}@airflow-db:3306/airflowdb?charset=utf8mb4"
+      PYTHONPATH: /opt/airflow/src
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ${SRC}:/opt/airflow/src
+      - ./logs:/opt/airflow/logs
+    networks:
+      - airflow_nw
+    restart: unless-stopped
+
+networks:
+  airflow_nw:
+    external: true

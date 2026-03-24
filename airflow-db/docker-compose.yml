@@ -1,0 +1,33 @@
+services:
+  airflow-db:
+    container_name: airflow-db
+    image: mariadb:10.11
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./restore_data:/tmp/restore_data
+      - ./backup_data:/tmp/backup_data
+    # ports:
+    #   - "127.0.0.1:3306:3306"   # ← コンテナ間通信なら不要。残したいなら残してOK
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: airflowdb
+      MYSQL_USER: airflow
+      MYSQL_PASSWORD: ${MYSQL_USER_PASSWORD}
+    restart: always
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - airflow_nw
+
+volumes:
+  db_data:
+
+networks:
+  airflow_nw:
+    external: true

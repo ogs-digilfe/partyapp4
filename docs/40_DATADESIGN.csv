@@ -1,0 +1,35 @@
+TableName,ColumnName,DataSource,DataPoint,Description
+T_LAW,id,None,auto,e-govから取得して新規insertする際に自動生成
+T_LAW,law_id,e-gov,"laws[*][""law_info""][""law_id""]",e-govから全件ダウンロードまたはoffsetを指定して更新ダウンロード
+T_LAW,law_num,e-gov,"laws[*][""law_info""]['law_num']",e-govから全件ダウンロードまたはoffsetを指定して更新ダウンロード
+T_LAW,law_type,e-gov,"laws[*][""law_info""][""law_type""]",e-govから全件ダウンロードまたはoffsetを指定して更新ダウンロード
+T_LAW,title,e-gov,"laws[*][""law_info""][""law_title""]",e-govから全件ダウンロードまたはoffsetを指定して更新ダウンロード
+T_LAW,promulgation_date,e-gov,"laws[*][""law_info""][""promulgation_date""]",e-govから全件ダウンロードまたはoffsetを指定して更新ダウンロード
+T_LAW,enforcement_date,e-gov,"laws[*][""revision_info""][""amendment_enforcement_date""]",e-govから全件ダウンロードまたはoffsetを指定して更新ダウンロード
+T_LAW,summary,"T_LAW, chat gpt",データ取得時（insert時）にchat gptに問い合わせ,e-govからダウンロード時に、chat-gptから取得
+T_LAW,law_url,None,f'https://laws.e-gov.go.jp/law/{law_id}',e-govから取得して新規insertする際に自動生成
+T_LAW,created_at,None,auto,e-govから取得して新規insertする際に自動取得
+T_LAW,updated_at,None,auto,e-govから取得して新規insertまたはupdateする際に自動取得
+M_CATEGORY,id,None,auto,新規insert時に自動生成
+M_CATEGORY,name,e-gov,"laws[*][""revision_info""][""category_cd""]から日本語に変換",category_cdの新規作成・変更時に、日本語に変換登録
+M_CATEGORY,description,e-gov,chat gptに問い合わせ,e-govからダウンロード時に、chat-gptから取得
+M_CATEGORY,created_at,None,auto,e-govから取得して新規insertする際に自動取得
+M_CATEGORY,updated_at,None,auto,e-govから取得して新規insertまたはupdateする際に自動取得
+T_LAW_CATEGORY_MAP,law_id,"FK, T_RAW",auto,T_LAW新規insert時に取得
+T_LAW_CATEGORY_MAP,category_id,"FK, M_CATEGORY",auto,"T_LAW新規insert時に、laws[*][""revision_info""][""categoryc_cd""]とM_CATEGORYから取得"
+T_LAW_CATEGORY_MAP,created_at,None,auto,新規insert時に自動生成
+T_LAW_CATEGORY_MAP,updated_at,None,auto,updateすることはないと思われる。e-govから取得して新規insertまたはupdateする際に自動取得
+M_PARTY,id,None,auto,新規insert時に自動生成
+M_PARTY,name,国会議案データベース,/data/gian_summary.json,Smartnewsのgithubの議案サマリーデータから取得し、Insert
+M_PARTY,short_name,国会議案データベース,/data/gian_summary.json,Smartnewsのgithubの議案サマリーデータから取得し、Insert
+M_PARTY,founded_on,国会議案データベース,/data/gian_summary.json,Smartnewsのgithubの議案サマリーデータから取得し、Insert
+M_PARTY,dissolved_on,国会議案データベース,/data/gian_summary.json,Smartnewsのgithubの議案サマリーデータから取得し、Insert
+M_PARTY,created_at,None,auto,
+M_PARTY,updated_at,None,auto,
+T_PARTY_LAW_ROLE,law_id,"FK, T_RAW",auto,T_LAW新規insert時に取得
+T_PARTY_LAW_ROLE,party_id,"FK, M_PARTY",auto,Smartnewsのgithubの議案サマリーデータから取得し、紐づけ
+T_PARTY_LAW_ROLE,submission_flag,国会議案データベース,/data/gian_summary.json,Smartnewsのgithubの議案サマリーデータから取得し、Insert
+T_PARTY_LAW_ROLE,vote_role,"国会議案データベース,enum",/data/gian_summary.json,Smartnewsのgithubの議案サマリーデータから取得し、Insert
+T_PARTY_LAW_ROLE,note,chatgpt,chat gptに問い合わせ,
+T_PARTY_LAW_ROLE,created_at,None,auto,新規insert時に自動生成
+T_PARTY_LAW_ROLE,updated_at,None,auto,updateすることはないと思われる。e-govから取得して新規insertまたはupdateする際に自動取得
