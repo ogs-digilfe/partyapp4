@@ -66,7 +66,7 @@ source ~/.bashrc
 
 ## ３．ディレクトリ構成（この時点）
 
-```
+```text
 /home/sen/partyapp/partyapp
 .
 ├── docs

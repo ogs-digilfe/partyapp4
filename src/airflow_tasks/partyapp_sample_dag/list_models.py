@@ -1,4 +1,5 @@
 from partyapp.db.base import Base
+import partyapp.db.models
 
 def list_models() -> None:
     print("list_models start", flush=True)

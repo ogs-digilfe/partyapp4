@@ -14,10 +14,10 @@ default_args = {
 
 def call_update_laws_task(**context):
     # 実行モジュールを指定すると、task_runnerがコンテナのapp実行用仮想環境でこのモジュールを実行してくれる
-    task_runner("airflow_tasks.law_tasks", **context)
+    task_runner("airflow_tasks.law_tasks", timeout=3600, **context)
 
 with DAG(
-    dag_id="partyapp_update_pipeline_v2.03",
+    dag_id="partyapp_update_pipeline_v2.11",
     default_args=default_args,
     description="partyapp data update pipeline",
     schedule="0 9 * * 7",

@@ -17,7 +17,7 @@ def call_list_models(**context):
     task_runner("airflow_tasks.partyapp_sample_dag.list_models", **context)
 
 with DAG(
-    dag_id="list_models_v1.05",
+    dag_id="list_models_v1.07",
     default_args=default_args,
     description="partyapp data update pipeline",
     schedule="0 9 * * 7",
